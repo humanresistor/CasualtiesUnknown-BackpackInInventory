@@ -4,7 +4,7 @@
 
 - 中文 | [English](#english)
 - 游戏版本：Casualties: Unknown **1.0.2**（正式版）
-- 当前版本：**v1.2.2**
+- 当前版本：**v1.2.3**
 
 > ### ⚠️ AI 生成声明 / AI Disclosure
 > **本项目的全部代码与文档由 AI（DeepSeek Harness 智能体）编写**，人类只提需求、做测试与验收。
@@ -36,6 +36,14 @@
 - 外层容器自己已经被装在别的容器里时，也不允许再往里塞（原版用来防无限嵌套）。
 
 换句话说：**容器之间怎么嵌套完全维持原版**，插件只影响"能不能进物品栏槽位"这一件事。
+
+## 安装
+
+1. 游戏目录装 BepInEx 5.4.23.5 x64（解压到游戏根目录，出现 winhttp.dll 和 BepInEx 文件夹）
+2. 把 BackpackInInventory.dll 放进 BepInEx/plugins/ 目录
+3. 启动游戏
+
+DLL 被游戏占用时无法覆盖，更新前先退出游戏。
 
 ## 中文说明
 
@@ -118,14 +126,6 @@ WearSlotIds = back,thighback,thigh,belt,bandolier,torsofront
 > The old cfg keeps your previous values; if a new version changes a default (e.g. logging now off),
 > edit the cfg manually or delete it so the plugin regenerates it.
 
-## 安装
-
-1. 游戏目录装 BepInEx 5.4.23.5 x64（解压到游戏根目录，出现 winhttp.dll 和 BepInEx 文件夹）
-2. 把 BackpackInInventory.dll 放进 BepInEx/plugins/ 目录
-3. 启动游戏
-
-DLL 被游戏占用时无法覆盖，更新前先退出游戏。
-
 ## 构建（改代码才需要）
 
 普通用户不用编译，直接下载 Release 里的 DLL 即可；只有想改代码时才需要下面这些。
@@ -170,6 +170,14 @@ if (dragItem.Stats.wearable && !dragItem.Stats.wearableCanBeHeld) { /* refuse */
 The plugin sets wearableCanBeHeld to true for wearables whose wear slot is in the configured list,
 right after Item.SetupItems() runs (plus a 2-second polling safety net).
 
+### Install
+
+1. Install BepInEx 5.4.23.5 x64 into the game root.
+2. Drop BackpackInInventory.dll into the BepInEx/plugins/ folder.
+3. Launch the game through Steam.
+
+Close the game before replacing the DLL, otherwise the file is locked.
+
 ### Vanilla behaviour that is kept
 
 Container-in-container rules are **untouched**:
@@ -188,14 +196,6 @@ Set AllWearables to true if you also want **armor, clothing and helmets** to be 
 - Ignores WearSlotIds and applies to every item flagged wearable
 - Affects balance: armor and clothes can then be stowed and carried like normal items
 - Default false; by default only the listed wearable containers are affected
-
-### Install
-
-1. Install BepInEx 5.4.23.5 x64 into the game root.
-2. Drop BackpackInInventory.dll into the BepInEx/plugins/ folder.
-3. Launch the game through Steam.
-
-Close the game before replacing the DLL, otherwise the file is locked.
 
 ### Build (only if you change the code)
 
