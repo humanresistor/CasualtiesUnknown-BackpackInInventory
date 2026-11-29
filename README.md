@@ -163,6 +163,8 @@ Nexus 上还有一个范围更大的同类：[All Wearable Can Be Held](https://
 
 ## English
 
+> Casualties: Unknown BepInEx 5 plugin: **backpacks, material pouches, leg pouches, belt bags, chest rigs, bandoliers and belts can be stored in inventory slots** instead of only being worn.
+
 ### Overview
 
 A dog can carry a cardboard box strapped to its back - so why does a backpack have to be worn?
