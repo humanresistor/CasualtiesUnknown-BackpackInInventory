@@ -163,6 +163,13 @@ Nexus 上还有一个范围更大的同类：[All Wearable Can Be Held](https://
 
 ## English
 
+### Overview
+
+A dog can carry a cardboard box strapped to its back - so why does a backpack have to be worn?
+Backpack-type containers can now be stored in inventory slots instead of only on your back.
+Only containers with capacity are unlocked by default; set `AllWearables = true` in the config if you also want scarves, helmets and clothing to go into the inventory.
+Container-inside-container rules are untouched - this mod only changes whether an item can enter an inventory slot.
+
 A tiny BepInEx 5 plugin for **Casualties: Unknown 1.0.2** that lets wearable containers
 (backpack, duffel bag, material pouch, leg pouch, belt, bandolier, fanny pack) **be placed into inventory slots**.
 
